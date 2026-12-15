@@ -11,10 +11,12 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AppointmentsRouteImport } from './routes/appointments'
+import { Route as AssistantRouteImport } from './routes/assistant'
 import { Route as ChemotherapyRouteImport } from './routes/chemotherapy'
 import { Route as MedicationsRouteImport } from './routes/medications'
 import { Route as ReportsRouteImport } from './routes/reports'
 import { Route as ResourcesRouteImport } from './routes/resources'
+import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as TreatmentPlansRouteImport } from './routes/treatment-plans'
 import { Route as PatientsIndexRouteImport } from './routes/patients.index'
 import { Route as PatientsPatientIdRouteImport } from './routes/patients.$patientId'
@@ -27,6 +29,11 @@ const IndexRoute = IndexRouteImport.update({
 const AppointmentsRoute = AppointmentsRouteImport.update({
   id: '/appointments',
   path: '/appointments',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AssistantRoute = AssistantRouteImport.update({
+  id: '/assistant',
+  path: '/assistant',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ChemotherapyRoute = ChemotherapyRouteImport.update({
@@ -49,6 +56,11 @@ const ResourcesRoute = ResourcesRouteImport.update({
   path: '/resources',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SettingsRoute = SettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TreatmentPlansRoute = TreatmentPlansRouteImport.update({
   id: '/treatment-plans',
   path: '/treatment-plans',
@@ -68,10 +80,12 @@ const PatientsPatientIdRoute = PatientsPatientIdRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/appointments': typeof AppointmentsRoute
+  '/assistant': typeof AssistantRoute
   '/chemotherapy': typeof ChemotherapyRoute
   '/medications': typeof MedicationsRoute
   '/reports': typeof ReportsRoute
   '/resources': typeof ResourcesRoute
+  '/settings': typeof SettingsRoute
   '/treatment-plans': typeof TreatmentPlansRoute
   '/patients/$patientId': typeof PatientsPatientIdRoute
   '/patients/': typeof PatientsIndexRoute
@@ -79,10 +93,12 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/appointments': typeof AppointmentsRoute
+  '/assistant': typeof AssistantRoute
   '/chemotherapy': typeof ChemotherapyRoute
   '/medications': typeof MedicationsRoute
   '/reports': typeof ReportsRoute
   '/resources': typeof ResourcesRoute
+  '/settings': typeof SettingsRoute
   '/treatment-plans': typeof TreatmentPlansRoute
   '/patients/$patientId': typeof PatientsPatientIdRoute
   '/patients': typeof PatientsIndexRoute
@@ -91,10 +107,12 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/appointments': typeof AppointmentsRoute
+  '/assistant': typeof AssistantRoute
   '/chemotherapy': typeof ChemotherapyRoute
   '/medications': typeof MedicationsRoute
   '/reports': typeof ReportsRoute
   '/resources': typeof ResourcesRoute
+  '/settings': typeof SettingsRoute
   '/treatment-plans': typeof TreatmentPlansRoute
   '/patients/$patientId': typeof PatientsPatientIdRoute
   '/patients/': typeof PatientsIndexRoute
@@ -104,10 +122,12 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/appointments'
+    | '/assistant'
     | '/chemotherapy'
     | '/medications'
     | '/reports'
     | '/resources'
+    | '/settings'
     | '/treatment-plans'
     | '/patients/$patientId'
     | '/patients/'
@@ -115,10 +135,12 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/appointments'
+    | '/assistant'
     | '/chemotherapy'
     | '/medications'
     | '/reports'
     | '/resources'
+    | '/settings'
     | '/treatment-plans'
     | '/patients/$patientId'
     | '/patients'
@@ -126,10 +148,12 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/appointments'
+    | '/assistant'
     | '/chemotherapy'
     | '/medications'
     | '/reports'
     | '/resources'
+    | '/settings'
     | '/treatment-plans'
     | '/patients/$patientId'
     | '/patients/'
@@ -138,10 +162,12 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AppointmentsRoute: typeof AppointmentsRoute
+  AssistantRoute: typeof AssistantRoute
   ChemotherapyRoute: typeof ChemotherapyRoute
   MedicationsRoute: typeof MedicationsRoute
   ReportsRoute: typeof ReportsRoute
   ResourcesRoute: typeof ResourcesRoute
+  SettingsRoute: typeof SettingsRoute
   TreatmentPlansRoute: typeof TreatmentPlansRoute
   PatientsPatientIdRoute: typeof PatientsPatientIdRoute
   PatientsIndexRoute: typeof PatientsIndexRoute
@@ -161,6 +187,13 @@ declare module '@tanstack/react-router' {
       path: '/appointments'
       fullPath: '/appointments'
       preLoaderRoute: typeof AppointmentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/assistant': {
+      id: '/assistant'
+      path: '/assistant'
+      fullPath: '/assistant'
+      preLoaderRoute: typeof AssistantRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/chemotherapy': {
@@ -191,6 +224,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ResourcesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/settings': {
+      id: '/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof SettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/treatment-plans': {
       id: '/treatment-plans'
       path: '/treatment-plans'
@@ -218,10 +258,12 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AppointmentsRoute: AppointmentsRoute,
+  AssistantRoute: AssistantRoute,
   ChemotherapyRoute: ChemotherapyRoute,
   MedicationsRoute: MedicationsRoute,
   ReportsRoute: ReportsRoute,
   ResourcesRoute: ResourcesRoute,
+  SettingsRoute: SettingsRoute,
   TreatmentPlansRoute: TreatmentPlansRoute,
   PatientsPatientIdRoute: PatientsPatientIdRoute,
   PatientsIndexRoute: PatientsIndexRoute,
