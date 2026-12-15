@@ -223,8 +223,9 @@ function AssistantPage() {
                     <button
                       key={p}
                       type="button"
+                      disabled={thinking}
                       onClick={() => send(p)}
-                      className="rounded-md border px-3 py-2 text-left text-sm hover:border-primary/50 hover:bg-accent"
+                      className="rounded-md border px-3 py-2 text-left text-sm hover:border-primary/50 hover:bg-accent disabled:opacity-50"
                     >
                       {p}
                     </button>
