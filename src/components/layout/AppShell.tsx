@@ -14,12 +14,14 @@ import {
   LayoutDashboard,
   LogOut,
   Menu,
+  Moon,
   PanelLeftClose,
   PanelLeftOpen,
   Pill,
   Search,
   Settings,
   Sparkles,
+  Sun,
   Syringe,
   TriangleAlert,
   UserRound,
@@ -324,9 +326,24 @@ export function AppShell({ children }: { children: ReactNode }) {
   const [collapsed, setCollapsed] = useState(true);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [dark, setDark] = useState(false);
   const { data, signedOut, setSignedOut } = useStore();
   const { section, detail } = useCrumbs();
   const navigate = useNavigate();
+
+  useEffect(() => {
+    const saved = localStorage.getItem("trueview-theme");
+    const enabled = saved === "dark";
+    setDark(enabled);
+    document.documentElement.classList.toggle("dark", enabled);
+  }, []);
+
+  const toggleTheme = () => {
+    const next = !dark;
+    setDark(next);
+    document.documentElement.classList.toggle("dark", next);
+    localStorage.setItem("trueview-theme", next ? "dark" : "light");
+  };
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -437,6 +454,9 @@ export function AppShell({ children }: { children: ReactNode }) {
               {format(new Date(), "EEEE, MMM d, yyyy")}
             </p>
 
+            <Button variant="ghost" size="icon" className="size-9 shrink-0 rounded-full border bg-glass" onClick={toggleTheme} aria-label={dark ? "Switch to light mode" : "Switch to dark mode"} title={dark ? "Light mode" : "Dark mode"}>
+              {dark ? <Sun className="size-4" /> : <Moon className="size-4" />}
+            </Button>
             <Notifications />
 
             <DropdownMenu>
