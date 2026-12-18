@@ -27,7 +27,7 @@ export function PageHeader({
   return (
     <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div className="min-w-0">
-        <h1 className="text-2xl font-semibold tracking-tight text-foreground">{title}</h1>
+        <h1 className="text-[30px] font-semibold tracking-[-0.04em] text-foreground">{title}</h1>
         <p className="mt-1 text-sm text-muted-foreground">{description}</p>
       </div>
       {children ? <div className="flex flex-wrap items-center gap-2">{children}</div> : null}
@@ -51,11 +51,11 @@ export function Panel({
   bodyClassName?: string | undefined;
 }) {
   return (
-    <section className={cn("flex flex-col rounded-lg border bg-card shadow-card", className)}>
+    <section className={cn("glass-panel flex min-w-0 flex-col rounded-[20px] border shadow-card", className)}>
       {title ? (
-        <header className="flex items-start justify-between gap-3 px-5 pt-4 pb-3">
+        <header className="flex flex-wrap items-start justify-between gap-3 px-5 pt-5 pb-4">
           <div className="min-w-0">
-            <h2 className="truncate text-sm font-semibold text-foreground">{title}</h2>
+            <h2 className="text-sm font-semibold tracking-tight text-foreground">{title}</h2>
             {description ? <p className="mt-0.5 text-xs text-muted-foreground">{description}</p> : null}
           </div>
           {action ? <div className="shrink-0">{action}</div> : null}
@@ -94,18 +94,18 @@ export function StatCard({
     <>
       <div className="flex items-center justify-between gap-3">
         <p className="text-[13px] font-medium text-muted-foreground">{label}</p>
-        <span className={cn("grid size-8 shrink-0 place-items-center rounded-md", tones[tone])}>
+        <span className={cn("grid size-8 shrink-0 place-items-center rounded-full", tones[tone])}>
           <Icon className="size-4" />
         </span>
       </div>
-      <p className="tabular mt-3 text-[28px] leading-none font-semibold tracking-tight text-foreground">
+      <p className="tabular mt-5 text-[34px] leading-none font-semibold tracking-[-0.05em] text-foreground">
         {value}
       </p>
       {hint ? <p className="mt-2 text-xs text-muted-foreground">{hint}</p> : null}
     </>
   );
   const cls = cn(
-    "rounded-lg border bg-card p-4 text-left shadow-card transition-colors",
+    "metric-card border p-5 text-left shadow-card transition-colors",
     active && "border-primary ring-1 ring-primary",
   );
   if (onClick) {
@@ -157,7 +157,7 @@ export function PersonAvatar({ name, className }: { name: string; className?: st
 
 export function DemoTag({ children = "Demonstration data" }: { children?: ReactNode }) {
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-md border border-dashed border-primary/40 bg-accent/60 px-2 py-0.5 text-xs font-medium text-accent-foreground">
+    <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/15 bg-accent/60 px-3 py-1.5 text-[11px] font-medium text-accent-foreground">
       <FlaskConical className="size-3" />
       {children}
     </span>

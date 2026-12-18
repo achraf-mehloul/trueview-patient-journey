@@ -73,7 +73,7 @@ function SidebarBody({ collapsed, onNavigate }: { collapsed: boolean; onNavigate
   const { data, setSignedOut } = useStore();
 
   return (
-    <div className="flex h-full flex-col bg-sidebar text-sidebar-foreground">
+    <div className="sidebar-surface flex h-full flex-col text-sidebar-foreground">
       <div className={cn("flex h-16 shrink-0 items-center", collapsed ? "justify-center px-2" : "px-5")}>
         <Link to="/" onClick={onNavigate} aria-label="TrueView overview">
           <Logo compact={collapsed} />
@@ -85,7 +85,7 @@ function SidebarBody({ collapsed, onNavigate }: { collapsed: boolean; onNavigate
             Workspace
           </p>
         )}
-        <ul className="space-y-0.5">
+        <ul className="space-y-2">
           {NAV.map((item) => {
             const active = isActive(pathname, item.to);
             const link = (
@@ -94,17 +94,14 @@ function SidebarBody({ collapsed, onNavigate }: { collapsed: boolean; onNavigate
                 onClick={onNavigate}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "relative flex h-9 items-center gap-3 rounded-md text-[13px] font-medium transition-colors",
+                  "relative flex h-11 items-center gap-3 rounded-xl text-[13px] font-medium transition-colors",
                   collapsed ? "justify-center px-0" : "px-2.5",
                   active
-                    ? "bg-sidebar-accent text-white"
-                    : "text-sidebar-foreground hover:bg-sidebar-accent/60 hover:text-white",
+                    ? "bg-sidebar-accent text-sidebar-accent-foreground shadow-sm"
+                    : "text-sidebar-foreground hover:bg-sidebar-border/60 hover:text-sidebar-accent-foreground",
                 )}
               >
-                {active ? (
-                  <span className="absolute top-2 bottom-2 -left-3 w-[3px] rounded-r bg-primary" aria-hidden />
-                ) : null}
-                <item.icon className={cn("size-4 shrink-0", active ? "text-chart-5" : "text-sidebar-muted")} />
+                <item.icon className={cn("size-[18px] shrink-0", active ? "text-sidebar-accent-foreground" : "text-sidebar-muted")} />
                 {collapsed ? <span className="sr-only">{item.label}</span> : <span className="truncate">{item.label}</span>}
               </Link>
             );
@@ -128,7 +125,7 @@ function SidebarBody({ collapsed, onNavigate }: { collapsed: boolean; onNavigate
           <PersonAvatar name={data.user.name} className="bg-primary text-primary-foreground" />
           {collapsed ? null : (
             <div className="min-w-0 flex-1">
-              <p className="truncate text-[13px] font-semibold text-white">{data.user.name}</p>
+              <p className="truncate text-[13px] font-semibold text-sidebar-accent-foreground">{data.user.name}</p>
               <p className="truncate text-xs text-sidebar-muted">{data.user.role}</p>
             </div>
           )}
@@ -137,7 +134,7 @@ function SidebarBody({ collapsed, onNavigate }: { collapsed: boolean; onNavigate
             onClick={() => setSignedOut(true)}
             aria-label="Log out"
             title="Log out"
-            className="grid size-8 shrink-0 place-items-center rounded-md text-sidebar-muted hover:bg-sidebar-accent hover:text-white"
+            className="grid size-8 shrink-0 place-items-center rounded-md text-sidebar-muted hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
           >
             <LogOut className="size-4" />
           </button>
@@ -324,7 +321,7 @@ function SignedOut() {
 }
 
 export function AppShell({ children }: { children: ReactNode }) {
-  const [collapsed, setCollapsed] = useState(false);
+  const [collapsed, setCollapsed] = useState(true);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const { data, signedOut, setSignedOut } = useStore();
@@ -346,18 +343,19 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   return (
     <TooltipProvider delayDuration={100}>
-      <div className="flex min-h-screen w-full bg-background">
+      <div className="app-canvas min-h-screen w-full">
+      <div className="app-frame flex w-full">
         <aside
           className={cn(
-            "sticky top-0 hidden h-screen shrink-0 transition-[width] duration-200 lg:block",
-            collapsed ? "w-[68px]" : "w-64",
+            "app-sidebar sticky hidden shrink-0 transition-[width] duration-200 lg:block",
+            collapsed ? "w-[84px]" : "w-[244px]",
           )}
         >
           <SidebarBody collapsed={collapsed} />
         </aside>
 
         <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
-          <SheetContent side="left" className="w-72 border-0 p-0 [&>button]:text-white">
+          <SheetContent side="left" className="w-72 border-0 bg-sidebar p-0 [&>button]:text-sidebar-foreground">
             <SheetTitle className="sr-only">Navigation</SheetTitle>
             <SheetDescription className="sr-only">TrueView main navigation</SheetDescription>
             <SidebarBody collapsed={false} onNavigate={() => setMobileOpen(false)} />
@@ -365,7 +363,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         </Sheet>
 
         <div className="flex min-w-0 flex-1 flex-col">
-          <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center gap-3 border-b bg-card/95 px-4 backdrop-blur-sm lg:px-6">
+          <header className="app-topbar sticky top-0 z-30 flex h-20 shrink-0 items-center gap-3 px-4 backdrop-blur-sm lg:px-7">
             <Button
               variant="ghost"
               size="icon"
@@ -385,7 +383,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               {collapsed ? <PanelLeftOpen className="size-[18px]" /> : <PanelLeftClose className="size-[18px]" />}
             </Button>
 
-            <div className="min-w-0 flex-1">
+            <div className="min-w-0 flex-1 xl:hidden">
               <nav aria-label="Breadcrumb" className="flex items-center gap-1 text-xs text-muted-foreground">
                 <Link to="/" className="hover:text-foreground">
                   TrueView
@@ -408,10 +406,18 @@ export function AppShell({ children }: { children: ReactNode }) {
               </p>
             </div>
 
+            <nav aria-label="Quick navigation" className="nav-capsule mr-auto hidden items-center gap-1 xl:flex">
+              {NAV.filter((n) => ["/", "/patients", "/reports", "/assistant"].includes(n.to)).map((n) => (
+                <Link key={n.to} to={n.to} className={cn("rounded-full px-4 py-2 text-[11px] font-medium transition-colors", isActive(section.to, n.to) ? "bg-primary text-primary-foreground" : "hover:bg-sidebar-border")}>
+                  {n.label === "Reports & Analytics" ? "Analytics" : n.label}
+                </Link>
+              ))}
+            </nav>
+
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
-              className="hidden h-9 w-64 items-center gap-2 rounded-md border bg-background px-3 text-sm text-muted-foreground transition-colors hover:border-primary/40 md:flex"
+              className="hidden h-10 w-48 items-center gap-2 rounded-full border bg-card px-3 text-xs text-muted-foreground transition-colors hover:border-primary/40 md:flex 2xl:w-60"
             >
               <Search className="size-4" />
               <span className="flex-1 text-left">Search…</span>
@@ -427,7 +433,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               <Search className="size-[18px]" />
             </Button>
 
-            <p className="hidden whitespace-nowrap text-xs font-medium text-muted-foreground xl:block">
+            <p className="hidden whitespace-nowrap text-xs font-medium text-muted-foreground 2xl:block">
               {format(new Date(), "EEEE, MMM d, yyyy")}
             </p>
 
@@ -463,8 +469,9 @@ export function AppShell({ children }: { children: ReactNode }) {
             </DropdownMenu>
           </header>
 
-          <main className="mx-auto w-full max-w-[1480px] flex-1 px-4 py-6 lg:px-6">{children}</main>
+          <main className="app-main mx-auto w-full max-w-[1480px] flex-1 px-4 pt-3 pb-8 lg:px-7">{children}</main>
         </div>
+      </div>
       </div>
       <GlobalSearch open={searchOpen} setOpen={setSearchOpen} />
     </TooltipProvider>

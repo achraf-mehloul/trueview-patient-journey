@@ -6,6 +6,7 @@ import {
   CalendarX,
   HeartPulse,
   PackageCheck,
+  Sparkles,
   Syringe,
   UserRoundCheck,
   Users,
@@ -72,10 +73,11 @@ function Overview() {
   const todaySessions = data.sessions.filter((s) => s.date === today && s.status !== "Cancelled").length;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight">
+          <p className="mb-1 text-[11px] font-medium uppercase tracking-[0.16em] text-primary">Your care workspace</p>
+          <h1 className="text-[30px] font-semibold tracking-[-0.04em]">
             {greeting}, {data.user.name}
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">
@@ -86,7 +88,7 @@ function Overview() {
         <DemoTag>Fictional demonstration data</DemoTag>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+      <div className="overview-metrics grid grid-cols-2 gap-3 lg:grid-cols-5">
         <StatCard label="Total Patients" value={stats.totalPatients} hint="Registered in TrueView" icon={Users} />
         <StatCard label="Active Treatments" value={stats.activeTreatments} hint="Plans in progress" icon={HeartPulse} tone="success" />
         <StatCard label="Scheduled Chemotherapy" value={stats.scheduledSessions} hint="Sessions confirmed" icon={Syringe} />
@@ -94,11 +96,20 @@ function Overview() {
         <StatCard label="Follow-up Required" value={stats.followUp} hint="Patients awaiting review" icon={UserRoundCheck} tone="warning" />
       </div>
 
-      <div className="grid gap-4 xl:grid-cols-3">
+      <section className="journey-feature grid items-center gap-5 px-6 py-6 sm:grid-cols-[minmax(0,1fr)_auto] sm:px-7">
+        <div className="min-w-0">
+          <p className="mb-2 flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.16em] text-primary-foreground/80"><Sparkles className="size-3.5" /> Connected care, clearer insights</p>
+          <h2 className="text-[27px] font-medium leading-tight tracking-[-0.04em]">One platform. Every patient journey. Connected.</h2>
+          <p className="mt-2 max-w-xl text-xs leading-relaxed text-primary-foreground/80">Bring your team's records, schedules and patient activity into one clear view.</p>
+        </div>
+        <Link to="/assistant" className="inline-flex w-fit items-center gap-3 rounded-full bg-primary-foreground px-5 py-3 text-xs font-semibold text-primary-deep shadow-sm transition-transform hover:-translate-y-0.5">Explore AI Assistant <ArrowRight className="size-4" /></Link>
+      </section>
+
+      <div className="grid gap-4 lg:grid-cols-3">
         <Panel
           title="Patient statistics"
           description="New registrations and total patients, last 12 months"
-          className="xl:col-span-2"
+          className="lg:col-span-2"
           action={<Legend items={[{ label: "New registrations", color: COLORS.lavender }, { label: "Total patients", color: COLORS.primary }]} />}
         >
           <div className="h-64">
@@ -108,8 +119,8 @@ function Overview() {
                 <XAxis dataKey="month" tick={axis} tickLine={false} axisLine={false} />
                 <YAxis tick={axis} tickLine={false} axisLine={false} allowDecimals={false} />
                 <Tooltip content={<ChartTooltip />} cursor={{ fill: "var(--muted)" }} />
-                <Bar dataKey="New registrations" fill={COLORS.lavender} radius={[3, 3, 0, 0]} barSize={18} />
-                <Line dataKey="Total patients" stroke={COLORS.primary} strokeWidth={2} dot={{ r: 2.5, fill: COLORS.primary }} type="monotone" />
+                <Bar isAnimationActive={false} dataKey="New registrations" fill={COLORS.lavender} radius={[5, 5, 0, 0]} barSize={18} />
+                <Line isAnimationActive={false} dataKey="Total patients" stroke={COLORS.primary} strokeWidth={2} dot={{ r: 2.5, fill: COLORS.primary }} type="monotone" />
               </ComposedChart>
             </ResponsiveContainer>
           </div>
@@ -119,7 +130,7 @@ function Overview() {
           <div className="relative mx-auto h-44 w-44">
             <ResponsiveContainer width="100%" height="100%">
               <PieChart>
-                <Pie data={journey} dataKey="value" nameKey="name" innerRadius={56} outerRadius={80} paddingAngle={2} stroke="none">
+                <Pie isAnimationActive={false} data={journey} dataKey="value" nameKey="name" innerRadius={56} outerRadius={80} paddingAngle={2} stroke="none">
                   {journey.map((j) => (
                     <Cell key={j.name} fill={STATUS_COLOR[j.name] ?? COLORS.muted} />
                   ))}
@@ -146,11 +157,11 @@ function Overview() {
         </Panel>
       </div>
 
-      <div className="grid gap-4 xl:grid-cols-3">
+      <div className="operations-surface grid gap-4 lg:grid-cols-3">
         <Panel
           title="Treatment activity"
           description="Chemotherapy sessions by day, past week and next week"
-          className="xl:col-span-2"
+          className="lg:col-span-2"
           action={
             <Legend
               items={(["Completed", "Scheduled", "Pending", "Cancelled"] as const).map((s) => ({ label: s, color: STATUS_COLOR[s] ?? COLORS.muted }))}
@@ -165,7 +176,7 @@ function Overview() {
                 <YAxis tick={axis} tickLine={false} axisLine={false} allowDecimals={false} />
                 <Tooltip content={<ChartTooltip />} cursor={{ fill: "var(--muted)" }} />
                 {(["Completed", "Scheduled", "Pending", "Cancelled"] as const).map((s) => (
-                  <Bar key={s} dataKey={s} stackId="a" fill={STATUS_COLOR[s] ?? COLORS.muted} barSize={22} />
+                  <Bar isAnimationActive={false} key={s} dataKey={s} stackId="a" fill={STATUS_COLOR[s] ?? COLORS.muted} barSize={22} radius={[3, 3, 0, 0]} />
                 ))}
               </BarChart>
             </ResponsiveContainer>
