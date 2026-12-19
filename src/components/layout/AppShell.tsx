@@ -64,6 +64,8 @@ const NAV = [
   { to: "/resources", label: "Hospital Resources", icon: BedDouble },
   { to: "/reports", label: "Reports & Analytics", icon: BarChart3 },
   { to: "/assistant", label: "AI Assistant", icon: Sparkles },
+  { to: "/patient-portal", label: "Patient Portal", icon: UserRound },
+  { to: "/pharmacist-portal", label: "Pharmacist Portal", icon: Pill },
   { to: "/settings", label: "Settings", icon: Settings },
 ] as const;
 

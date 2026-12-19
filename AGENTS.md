@@ -28,3 +28,5 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Patient and pharmacist demo portals read and mutate the existing StoreProvider, with shared operations in src/data/portals.ts; this keeps admin and portal views consistent without introducing authentication or a backend.

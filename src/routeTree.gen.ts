@@ -14,6 +14,8 @@ import { Route as AppointmentsRouteImport } from './routes/appointments'
 import { Route as AssistantRouteImport } from './routes/assistant'
 import { Route as ChemotherapyRouteImport } from './routes/chemotherapy'
 import { Route as MedicationsRouteImport } from './routes/medications'
+import { Route as PatientPortalRouteImport } from './routes/patient-portal'
+import { Route as PharmacistPortalRouteImport } from './routes/pharmacist-portal'
 import { Route as ReportsRouteImport } from './routes/reports'
 import { Route as ResourcesRouteImport } from './routes/resources'
 import { Route as SettingsRouteImport } from './routes/settings'
@@ -44,6 +46,16 @@ const ChemotherapyRoute = ChemotherapyRouteImport.update({
 const MedicationsRoute = MedicationsRouteImport.update({
   id: '/medications',
   path: '/medications',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PatientPortalRoute = PatientPortalRouteImport.update({
+  id: '/patient-portal',
+  path: '/patient-portal',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PharmacistPortalRoute = PharmacistPortalRouteImport.update({
+  id: '/pharmacist-portal',
+  path: '/pharmacist-portal',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ReportsRoute = ReportsRouteImport.update({
@@ -83,6 +95,8 @@ export interface FileRoutesByFullPath {
   '/assistant': typeof AssistantRoute
   '/chemotherapy': typeof ChemotherapyRoute
   '/medications': typeof MedicationsRoute
+  '/patient-portal': typeof PatientPortalRoute
+  '/pharmacist-portal': typeof PharmacistPortalRoute
   '/reports': typeof ReportsRoute
   '/resources': typeof ResourcesRoute
   '/settings': typeof SettingsRoute
@@ -96,6 +110,8 @@ export interface FileRoutesByTo {
   '/assistant': typeof AssistantRoute
   '/chemotherapy': typeof ChemotherapyRoute
   '/medications': typeof MedicationsRoute
+  '/patient-portal': typeof PatientPortalRoute
+  '/pharmacist-portal': typeof PharmacistPortalRoute
   '/reports': typeof ReportsRoute
   '/resources': typeof ResourcesRoute
   '/settings': typeof SettingsRoute
@@ -110,6 +126,8 @@ export interface FileRoutesById {
   '/assistant': typeof AssistantRoute
   '/chemotherapy': typeof ChemotherapyRoute
   '/medications': typeof MedicationsRoute
+  '/patient-portal': typeof PatientPortalRoute
+  '/pharmacist-portal': typeof PharmacistPortalRoute
   '/reports': typeof ReportsRoute
   '/resources': typeof ResourcesRoute
   '/settings': typeof SettingsRoute
@@ -125,6 +143,8 @@ export interface FileRouteTypes {
     | '/assistant'
     | '/chemotherapy'
     | '/medications'
+    | '/patient-portal'
+    | '/pharmacist-portal'
     | '/reports'
     | '/resources'
     | '/settings'
@@ -138,6 +158,8 @@ export interface FileRouteTypes {
     | '/assistant'
     | '/chemotherapy'
     | '/medications'
+    | '/patient-portal'
+    | '/pharmacist-portal'
     | '/reports'
     | '/resources'
     | '/settings'
@@ -151,6 +173,8 @@ export interface FileRouteTypes {
     | '/assistant'
     | '/chemotherapy'
     | '/medications'
+    | '/patient-portal'
+    | '/pharmacist-portal'
     | '/reports'
     | '/resources'
     | '/settings'
@@ -165,6 +189,8 @@ export interface RootRouteChildren {
   AssistantRoute: typeof AssistantRoute
   ChemotherapyRoute: typeof ChemotherapyRoute
   MedicationsRoute: typeof MedicationsRoute
+  PatientPortalRoute: typeof PatientPortalRoute
+  PharmacistPortalRoute: typeof PharmacistPortalRoute
   ReportsRoute: typeof ReportsRoute
   ResourcesRoute: typeof ResourcesRoute
   SettingsRoute: typeof SettingsRoute
@@ -208,6 +234,20 @@ declare module '@tanstack/react-router' {
       path: '/medications'
       fullPath: '/medications'
       preLoaderRoute: typeof MedicationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/patient-portal': {
+      id: '/patient-portal'
+      path: '/patient-portal'
+      fullPath: '/patient-portal'
+      preLoaderRoute: typeof PatientPortalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pharmacist-portal': {
+      id: '/pharmacist-portal'
+      path: '/pharmacist-portal'
+      fullPath: '/pharmacist-portal'
+      preLoaderRoute: typeof PharmacistPortalRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/reports': {
@@ -261,6 +301,8 @@ const rootRouteChildren: RootRouteChildren = {
   AssistantRoute: AssistantRoute,
   ChemotherapyRoute: ChemotherapyRoute,
   MedicationsRoute: MedicationsRoute,
+  PatientPortalRoute: PatientPortalRoute,
+  PharmacistPortalRoute: PharmacistPortalRoute,
   ReportsRoute: ReportsRoute,
   ResourcesRoute: ResourcesRoute,
   SettingsRoute: SettingsRoute,
