@@ -300,6 +300,26 @@
 .app-main table td { padding-top: 15px; padding-bottom: 15px; }
 .app-main table tbody tr:hover { background: var(--accent); }
 
+.dark .bg-card { background-color: var(--card); }
+.dark input,
+.dark textarea { color: var(--foreground); background-color: var(--glass); }
+.dark button.border { background-color: var(--glass); }
+.dark [role="tab"][data-state="active"] { background: var(--accent); color: var(--foreground); }
+
+[role="dialog"] {
+  color: var(--foreground);
+  background: var(--popover);
+  border-color: var(--input);
+  backdrop-filter: blur(24px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0s !important;
+    transition-duration: 0s !important;
+  }
+}
+
 .app-frame { backdrop-filter: blur(24px); }
 .app-topbar { background: var(--background); backdrop-filter: blur(24px); }
 
