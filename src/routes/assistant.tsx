@@ -10,9 +10,10 @@ import { useStore } from "@/data/store";
 import type { AppData, ChatMessage, Conversation, Patient } from "@/data/types";
 import { pageHead } from "@/lib/head";
 import { cn } from "@/lib/utils";
+import { MedicalSummaryPanel } from "@/components/shared/MedicalSummaryPanel";
 
 export const Route = createFileRoute("/assistant")({
-  head: () => pageHead("AI Assistant", "Simulated administrative assistant for patient summaries, schedules and record checks."),
+  head: () => pageHead("AI Assistant", "Medical-team symptom summaries and follow-up drafts through AI Gateway, alongside the administrative demo assistant."),
   component: AssistantPage,
 });
 
@@ -160,9 +161,11 @@ function AssistantPage() {
 
   return (
     <div>
-      <PageHeader title="AI Assistant" description="Administrative summaries and information organization only. It does not give medical advice.">
-        <DemoTag>Simulated demonstration output</DemoTag>
+      <PageHeader title="AI Assistant" description="Medical-team summaries and clinician-reviewed follow-up drafts. Demonstration data only.">
+        <DemoTag>Demo records · AI Gateway summaries</DemoTag>
       </PageHeader>
+
+      <MedicalSummaryPanel />
 
       <div className="grid gap-4 lg:grid-cols-[260px_minmax(0,1fr)]">
         <aside className="rounded-lg border bg-card p-3 shadow-card">

@@ -30,3 +30,4 @@ use the editor.
 <!-- LOVABLE:END -->
 
 - Patient and pharmacist demo portals read and mutate the existing StoreProvider, with shared operations in src/data/portals.ts; this keeps admin and portal views consistent without introducing authentication or a backend.
+- Medical-team AI summaries use a server function and the AI Gateway SDK with a fixed model and validated demo input/output; this keeps credentials server-only and leaves local portal data unchanged.
