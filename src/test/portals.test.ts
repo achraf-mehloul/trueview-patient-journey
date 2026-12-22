@@ -14,7 +14,7 @@ describe("linked demonstration portals", () => {
     const data = buildSeed();
     const effect = { id: "test-effect", symptom: "Fatigue", severity: "Mild", status: "Monitoring", reportedAt: "2026-12-19", note: "Reported by patient" } as const;
     const next = reportPatientSymptom(data, "TV-1001", effect);
-    expect(next.patients.find((p) => p.id === "TV-1001")?.sideEffects[0]).toEqual(effect);
+    expect(next.patients.find((p) => p.id === "TV-1001")?.sideEffects[0]).toEqual({ ...effect, source: "patient" });
     expect(next.patients.find((p) => p.id === "TV-1002")).toEqual(data.patients.find((p) => p.id === "TV-1002"));
     expect(() => reportPatientSymptom(data, "TV-1001", { ...effect, symptom: "a" })).toThrow();
   });

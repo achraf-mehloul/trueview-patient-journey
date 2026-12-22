@@ -1,4 +1,8 @@
 # Current work
+- [ ] Part 1: structured symptom input, explicit repeat-generation warning and Arabic follow-up UI; update README.
+- [ ] Part 2: patient-linked local tasks and source-labelled symptom history; update README and test.
+- [ ] Part 3: editable clinician-approved summaries, human-selected source quotes and local handover; update README and verify.
+- Scope: frontend changes only; preserve the existing AI Gateway server call without modification. Full translation of legacy pages is separate from the new Arabic workflow.
 - [x] Add medical-team symptom and notes summary through AI Gateway with clinician-reviewed follow-up priorities.
 - [x] Verify input safeguards, live model output, error recovery, dark mode and the mobile interface; all 14 tests passed.
 - [x] Add a linked patient demo portal with schedule, treatment, documents and symptom reporting.

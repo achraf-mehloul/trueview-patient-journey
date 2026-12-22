@@ -52,6 +52,9 @@ export interface SideEffect {
   reportedAt: string;
   status: "Monitoring" | "Resolved" | "Escalated";
   note: string;
+  source?: "patient" | "team";
+  duration?: string;
+  change?: string;
 }
 
 export interface MedicalDocument {
@@ -86,6 +89,7 @@ export interface Patient {
   notes: string;
   documents: MedicalDocument[];
   sideEffects: SideEffect[];
+  care?: import("./care").PatientCare;
 }
 
 export interface TreatmentPlan {

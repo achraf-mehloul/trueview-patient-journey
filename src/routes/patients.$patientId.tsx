@@ -18,6 +18,7 @@ import { useLookups, useStore } from "@/data/store";
 import type { MedicalDocument, Patient, SideEffect } from "@/data/types";
 import { pageHead } from "@/lib/head";
 import { cn } from "@/lib/utils";
+import { CareWorkspace } from "@/components/shared/CareWorkspace";
 
 export const Route = createFileRoute("/patients/$patientId")({
   head: () => pageHead("Patient profile", "Patient record with journey timeline, treatment progress, documents and side effects."),
@@ -72,7 +73,7 @@ function Profile({ patient: p }: { patient: Patient }) {
       setFxError("Describe the reported symptom.");
       return;
     }
-    const entry: SideEffect = { id: `SE-${uid()}`, symptom: fx.symptom.trim(), severity: fx.severity, reportedAt: today, status: "Monitoring", note: "Recorded by the care team." };
+    const entry: SideEffect = { id: `SE-${uid()}`, symptom: fx.symptom.trim(), severity: fx.severity, reportedAt: today, status: "Monitoring", source: "team", note: "Recorded by the care team." };
     patchPatient((x) => ({ ...x, sideEffects: [entry, ...x.sideEffects] }), `${entry.symptom} reported for ${p.name}`);
     toast.success("Side effect recorded");
     setFx({ symptom: "", severity: "Mild" });
@@ -133,9 +134,11 @@ function Profile({ patient: p }: { patient: Patient }) {
             <TabsTrigger value="documents">Documents</TabsTrigger>
             <TabsTrigger value="effects">Side Effects</TabsTrigger>
             <TabsTrigger value="history">Activity</TabsTrigger>
+            <TabsTrigger value="care">المتابعة وتسليم الفريق</TabsTrigger>
           </TabsList>
         </div>
 
+        <TabsContent value="care" className="mt-4"><CareWorkspace key={p.id} patientId={p.id} /></TabsContent>
         <TabsContent value="overview" className="mt-4 grid gap-4 lg:grid-cols-2">
           <Panel title="Personal information">
             <dl className="divide-y">

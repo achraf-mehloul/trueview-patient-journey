@@ -14,7 +14,7 @@ export function patientRecords(data: AppData, patientId: string) {
 export function reportPatientSymptom(data: AppData, patientId: string, effect: SideEffect): AppData {
   if (effect.symptom.trim().length < 3) throw new Error("Describe the symptom using at least 3 characters.");
   if (!data.patients.some((p) => p.id === patientId)) throw new Error("Patient no longer exists.");
-  return { ...data, patients: data.patients.map((p) => p.id === patientId ? { ...p, sideEffects: [{ ...effect, symptom: effect.symptom.trim() }, ...p.sideEffects] } : p) };
+  return { ...data, patients: data.patients.map((p) => p.id === patientId ? { ...p, sideEffects: [{ ...effect, source: "patient", symptom: effect.symptom.trim() }, ...p.sideEffects] } : p) };
 }
 
 export function updatePortalStock(data: AppData, medicationId: string, quantity: number): AppData {
